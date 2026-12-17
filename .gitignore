@@ -139,6 +139,7 @@ dist
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+yarn.lock
 
 # Vite files
 vite.config.js.timestamp-*
@@ -155,3 +156,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+.expo
+.vscode
