@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Alert, Keyboard, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native';
-import { Link } from 'expo-router';
+import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback } from 'react-native';
+import { Link, useRouter } from 'expo-router';
 import Spacer from '../../components/Spacer';
 //Themed Components
 import ThemedView from '../../components/ThemedView';
@@ -11,12 +11,13 @@ import { Colors } from '../../constants/Colors';
 import useUser from '../../hooks/useUser';
 
 const Register = () => {
-  const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
+  const [email, setEmail] = useState('bowser2@ninja.dev');
+  const [name, setName] = useState('Bowser 2');
   const [password, setPassword] = useState('Test1234');
   const [err, setErr] = useState<Error | null>(null);
   // const [confirmPassword, setConfirmPassword] = useState('');
   const { register } = useUser();
+  const router = useRouter();
 
   const handleRegister = async () => {
     setErr(null);
@@ -25,9 +26,11 @@ const Register = () => {
     //   return;
     // }
 
-    console.log('Register form submitted...', email, password);
+    console.info('Register form submitted...', email, '***********');
     try {
       await register(name, email, password);
+      router.replace("/login");
+      console.info(`User: ${name}<${email}> registed successfully`);
     } catch (error) {
       setErr(error);
     }

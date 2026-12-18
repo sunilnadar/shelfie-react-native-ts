@@ -9,4 +9,12 @@ type TypeUser = {
   phone?: string;
 };
 
-export type { TypeUser };
+type TypeBook = {
+  id?: string;
+  title: string;
+  author: string;
+  description: string;
+  userId?: string;
+}
+
+export type { TypeUser, TypeBook };

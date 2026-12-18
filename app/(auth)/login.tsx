@@ -12,7 +12,7 @@ import { Colors } from '../../constants/Colors';
 import useUser from '../../hooks/useUser';
 
 const Login = () => {
-  const [email, setEmail] = useState('bowser3@ninja.dev');
+  const [email, setEmail] = useState('bowser1@ninja.dev');
   const [password, setPassword] = useState('Test1234');
   const [ err, setErr ] = useState<Error | null>(null);
   const { user, login } = useUser();

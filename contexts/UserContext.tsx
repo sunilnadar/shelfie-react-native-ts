@@ -50,19 +50,11 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       if (error instanceof AppwriteException) {
         switch (error.type) {
           case 'user_invalid_credentials':
-            throw new Error('Invalid email or password.');
           case 'user_blocked':
-            throw new Error('Your account has been suspended.');
           case 'general_argument_invalid':
-            throw new Error('Please enter a valid email address and password.');
           case 'general_rate_limit_exceeded':
-            throw new Error('Too many login attempts. Please try again later.');
-          case 'user_session_already_exists': {
-            // Optional: delete current session and retry, or fetch current user
-            console.warn(error.message);
-            throw new Error('A session is already active.');
-            //await logout();
-          }
+          case 'user_session_already_exists':
+            throw new Error(`Login Failed >> ${error.type} >> ${error.message}`);
           default: {
             console.warn(`Error Type: ${error.type}, Message: ${error.message}`);
             throw new Error(error.message || 'Login failed. Please try again.');
