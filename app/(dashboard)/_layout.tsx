@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { useColorScheme, Text } from "react-native";
+import { useColorScheme } from "react-native";
 import { Colors } from "../../constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import UserOnly from '../../components/auth/UserOnly';

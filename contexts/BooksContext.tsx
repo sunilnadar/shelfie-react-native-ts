@@ -1,18 +1,15 @@
-import { createContext, useCallback, useEffect, useState, ReactNode } from "react";
+import { createContext, useEffect, useState, ReactNode } from "react";
 import { TypeBook } from '../lib/types';
 import { APPWRITE_CLIENT, APPWRITE_DB_ID, APPWRITE_DB_TABLE_BOOKS_ID, APPWRITE_TABLE } from "../lib/appwrite";
 import { ID, Permission, Role, Query } from "react-native-appwrite";
 import useUser from "../hooks/useUser";
 import { copyBookfromPayload } from "../helpers/dtHelper";
 
-const databaseId = APPWRITE_DB_ID;
-const tableId = APPWRITE_DB_TABLE_BOOKS_ID;
-
 interface BooksContextType {
   books: TypeBook[] | [];
   setBooks: (books: [TypeBook]) => void;
   fetchBooks: () => Promise<void>;
-  fetchBookById: (id: string) => Promise<void>;
+  fetchBookById: (id: string) => Promise<TypeBook | null>;
   createBook: (bookData: TypeBook) => Promise<void>;
   deleteBook: (id: string) => Promise<void>;
 }
@@ -42,7 +39,7 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
           userId: row.userId
         };
       }));
-      console.info(`> contexts > BooksContext > BooksProvider > fetchBooks >${JSON.stringify(books, null, 2)}`);
+      console.info(`> contexts > BooksContext > BooksProvider > fetchBooks >${JSON.stringify(response.rows, null, 2)}`);
     } catch (error) {
       console.error(error);
     }
@@ -62,7 +59,7 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
 
       console.info(`> contexts > BooksContext > BooksProvider > fetchBookById >${JSON.stringify(bookData, null, 2)}`);
 
-      return bookData.rows[0] || null;
+      return copyBookfromPayload(bookData.rows[0]);
 
     } catch (error) {
       console.error(error);
@@ -124,15 +121,23 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
       unsubscribe = APPWRITE_CLIENT.subscribe(channel, (response) => {
         const {payload, events} = response;
         //console.info('Subscription> Payload', payload);
-        //console.info('Subscription> events', events);
 
         const bookData = copyBookfromPayload(payload);
 
         if (events[0]?.includes("create")) {
+          console.info(`> contexts > BooksContext > useEffect > events > create`);
           setBooks((prevBooks) => {
-            return bookData ? [...prevBooks, bookData] : prevBooks;
+            if (!bookData) return prevBooks;
+
+            const existingIndex = prevBooks.findIndex((book) => book.$id === bookData.$id);
+            if (existingIndex === -1) return [...prevBooks, bookData];
+
+            return prevBooks.map((book, index) =>
+              index === existingIndex ? bookData : book
+            );
           });
         } else if (events[0]?.includes("delete")) {
+          console.warn(`> contexts > BooksContext > useEffect > events > delete`);
           const payloadId = (payload as { $id?: string }).$id;
           if (payloadId) {
             setBooks((prevBooks) => prevBooks.filter(book => book.$id !== payloadId));

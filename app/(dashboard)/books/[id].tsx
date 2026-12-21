@@ -26,15 +26,15 @@ const BookDetails = () => {
     setBook(null);
     router.replace("/books");
   };
-
   useEffect(() => {
     const loadBook = async () => {
       if (typeof id !== 'string') return;
       const bookData = await fetchBookById(id);
       setBook(copyBookfromPayload(bookData));
     };
+
     loadBook();
-  }, [id]);
+  }, [id, fetchBookById]);
 
   if (!book) {
     return (

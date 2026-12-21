@@ -80,6 +80,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const getInitialUserValue = async () => {
     try {
       const userAccount = await APPWRITE_ACCOUNT.get();
+      console.info(`> contexts > UserContext > UserProvider > getInitialUserValue > ${JSON.stringify(userAccount, null, 2)}`);
       setUser(copyUserfromAccount(userAccount));
     } catch (error) {
       console.warn(`> contexts > UserContext > UserProvider > getInitialUserValue > ${error.message}`);

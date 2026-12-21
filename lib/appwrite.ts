@@ -1,8 +1,6 @@
 import { Client, Account, Avatars, Databases, TablesDB } from 'react-native-appwrite';
 
-console.warn("++++process.env++++", process.env);
-console.info(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID);
-console.info(process.env.EXPO_PUBLIC_APPWRITE_PLATFORM);
+console.warn("> lib > appwrite > ENV", JSON.stringify(process.env,  null, 2));
 export const APPWRITE_CLIENT = new Client()
   .setEndpoint(process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT)
   .setProject(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID)

@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { Link } from "expo-router";
 import ThemedView from "../components/ThemedView"; //themed component
 import ThemedLogo from "../components/ThemedLogo"; //themed component

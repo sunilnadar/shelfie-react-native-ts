@@ -1,7 +1,6 @@
 import { Models } from 'react-native-appwrite';
-import { TypeBook } from '../lib/types';
+
 export const copyUserfromAccount = (userAccount: Models.User) => {
-  console.info("copyUserfromAccount", userAccount);
   if (userAccount?.email) {
     return {
       $id: userAccount["$id"],
@@ -17,8 +16,7 @@ export const copyUserfromAccount = (userAccount: Models.User) => {
 };
 
 export const copyBookfromPayload = (payload: any) => {
-  //console.info("copyBookfromPayload", payload);
-  if (payload.$id) {
+  if (payload?.$id) {
     return {
       $id: payload.$id || '',
       title: payload.title || '',
