@@ -7,7 +7,7 @@ import { BooksProvider } from "../contexts/BooksContext";
 
 const RootLayout = () => {
   const colorScheme = useColorScheme();
-  console.log('colorScheme', colorScheme);
+  console.info('> _layout > ColorScheme > ', colorScheme);
   const theme = Colors[colorScheme === 'dark' ? 'dark' : 'light'];
   return (
     <UserProvider>

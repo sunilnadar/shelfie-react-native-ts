@@ -26,11 +26,11 @@ const Register = () => {
     //   return;
     // }
 
-    console.info('Register form submitted...', email, '***********');
+    console.info('> (auth) > register > Form Data >', email, '***********');
     try {
       await register(name, email, password);
       router.replace("/login");
-      console.info(`User: ${name}<${email}> registed successfully`);
+      console.info('> (auth) > register > Registration Success >');
     } catch (error) {
       setErr(error);
     }

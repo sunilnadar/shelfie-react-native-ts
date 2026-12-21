@@ -6,7 +6,7 @@ import GuestOnly from '../../components/auth/GuestOnly';
 
 const AuthLayout = () => {
   const { user } = useUser();
-  console.log("user", user);
+  console.info('> (auth) > _layout > user >', user);
   const colorScheme = useColorScheme();
   return (
     <GuestOnly>

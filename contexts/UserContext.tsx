@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState, ReactNode } from 'react';
 import { TypeUser } from '../lib/types';
 import { APPWRITE_ACCOUNT } from '../lib/appwrite';
-import {copyUserfromAccount} from '../helpers/accountHelper';
+import {copyUserfromAccount} from '../helpers/dtHelper';
 import { ID, AppwriteException } from 'react-native-appwrite';
 
 interface UserContextType {
@@ -30,7 +30,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     } catch (error) {
       // Appwrite returns code 409 or type 'user_already_exists'
       if (error.code === 409 || error.type === 'user_already_exists') {
-        console.error('An account with this email already exists.');
+        console.warn(`> contexts > UserContext > UserProvider > register > An account with this email already exists.`);
       } else {
         throw new Error(`Signup failed: ${error.message} || Error Code: ${error.code}`);
       }
@@ -42,9 +42,9 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
         email,
         password
       });
-      console.log("session data", session);
+      console.info(`> contexts > UserContext > UserProvider > login > session data > ${JSON.stringify(session, null, 2)}`);
       const userAccount = await APPWRITE_ACCOUNT.get();
-      console.log("user data", userAccount);
+      console.info(`> contexts > UserContext > UserProvider > login > userAccount data > ${JSON.stringify(userAccount, null, 2)}`);
       setUser(copyUserfromAccount(userAccount));
     } catch (error) {
       if (error instanceof AppwriteException) {
@@ -56,7 +56,6 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
           case 'user_session_already_exists':
             throw new Error(`Login Failed >> ${error.type} >> ${error.message}`);
           default: {
-            console.warn(`Error Type: ${error.type}, Message: ${error.message}`);
             throw new Error(error.message || 'Login failed. Please try again.');
           }
         }
@@ -70,7 +69,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       await APPWRITE_ACCOUNT.deleteSession({
         sessionId: 'current'
       });
-      console.info('Session deleted');
+      console.warn(`> contexts > UserContext > UserProvider > logout > Session deleted`);
       setUser(null);
     } catch (error) {
       // Note: If no session exists, Appwrite throws a 401 ('general_unauthorized_scope')
@@ -83,7 +82,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       const userAccount = await APPWRITE_ACCOUNT.get();
       setUser(copyUserfromAccount(userAccount));
     } catch (error) {
-      console.warn("Warn:", error.message);
+      console.warn(`> contexts > UserContext > UserProvider > getInitialUserValue > ${error.message}`);
       setUser(null);
     } finally {
       setAuthhecked(true);

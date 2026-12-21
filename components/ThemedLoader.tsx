@@ -6,7 +6,7 @@ import ThemedView from "./ThemedView";
 const ThemedLoader = ({ style = {}, ...props }) => {
   const colorScheme = useColorScheme();
   const theme = getTheme({colorScheme});
-  console.info('.........Loading........');
+  console.info('> components > ThemedLoader > .........Loading........');
   return(
     <ThemedView style={styles.viewStyle}>
       <ActivityIndicator size="large" color={theme.text}/>

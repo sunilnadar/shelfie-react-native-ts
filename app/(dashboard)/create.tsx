@@ -9,9 +9,9 @@ import ThemedTextInput from '../../components/ThemedTextInput';
 import ThemedButton from '../../components/ThemedButton';
 
 const Create = () => {
-  const [title, setTitle] = useState("Book 3");
+  const [title, setTitle] = useState("Book 4");
   const [author, setAuthor] = useState("Sunil N");
-  const [description, setDescription] = useState("My Book 3");
+  const [description, setDescription] = useState("My Book 4");
   const [loading, setLoading] = useState(false);
 
   const { createBook } = useBooks();
@@ -28,7 +28,7 @@ const Create = () => {
         description
       });
     } catch (error) {
-      console.warn(error.message);
+      console.warn('> (dashboard) > books > createBook >', error.message);
     }
     setTitle("");
     setAuthor("");

@@ -1,8 +1,9 @@
 import { createContext, useCallback, useEffect, useState, ReactNode } from "react";
 import { TypeBook } from '../lib/types';
-import { APPWRITE_DB_ID, APPWRITE_DB_TABLE_BOOKS_ID, APPWRITE_TABLE } from "../lib/appwrite";
+import { APPWRITE_CLIENT, APPWRITE_DB_ID, APPWRITE_DB_TABLE_BOOKS_ID, APPWRITE_TABLE } from "../lib/appwrite";
 import { ID, Permission, Role, Query } from "react-native-appwrite";
 import useUser from "../hooks/useUser";
+import { copyBookfromPayload } from "../helpers/dtHelper";
 
 const databaseId = APPWRITE_DB_ID;
 const tableId = APPWRITE_DB_TABLE_BOOKS_ID;
@@ -28,20 +29,20 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
         databaseId: APPWRITE_DB_ID,
         tableId: APPWRITE_DB_TABLE_BOOKS_ID,
         queries: [
-          Query.equal('userId', user?.id || '')
+          Query.equal('userId', user?.$id || '')
         ]
       };
       const response = await APPWRITE_TABLE.listRows(dbParams);
       setBooks(response.rows.map((row) => {
         return {
-          id: row.$id,
+          $id: row.$id,
           title: row.title,
           author: row.author,
           description: row.description,
           userId: row.userId
         };
       }));
-      console.info(`Fetched Books: ${JSON.stringify(books)}`);
+      console.info(`> contexts > BooksContext > BooksProvider > fetchBooks >${JSON.stringify(books, null, 2)}`);
     } catch (error) {
       console.error(error);
     }
@@ -49,35 +50,55 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
   
   
   const fetchBookById = async (id: string) => {
+    const dbParams = {
+      databaseId: APPWRITE_DB_ID,
+      tableId: APPWRITE_DB_TABLE_BOOKS_ID,
+      queries: [
+        Query.equal('$id', id)
+      ]
+    };
     try {
+      const bookData = await APPWRITE_TABLE.listRows(dbParams);
+
+      console.info(`> contexts > BooksContext > BooksProvider > fetchBookById >${JSON.stringify(bookData, null, 2)}`);
+
+      return bookData.rows[0] || null;
 
     } catch (error) {
       console.error(error);
     }
+    return null;
   };
 
   const createBook = async (bookData: TypeBook) => {
-    console.log('databaseId', databaseId, "tableId", tableId);
+    const userId = user?.$id || '';
     const dbParams = {
       databaseId: APPWRITE_DB_ID,
       tableId: APPWRITE_DB_TABLE_BOOKS_ID,
       rowId: ID.unique(),
       data: {
         ...bookData,
-        userId: user?.id,
+        userId: userId,
       },
       permissions: [
-        Permission.read(Role.user(user?.id || '')),
-        Permission.update(Role.user(user?.id || '')),
-        Permission.delete(Role.user(user?.id || '')),
+        Permission.read(Role.user(userId || '')),
+        Permission.update(Role.user(userId || '')),
+        Permission.delete(Role.user(userId || '')),
       ],
     };
     await APPWRITE_TABLE.createRow(dbParams).then((newBook) => {
-      console.info(`New Book Added: ${newBook}`);
+      console.info(`> contexts > BooksContext > BooksProvider > createBook >${JSON.stringify(newBook, null, 2)}`);
     });
   };
 
   const deleteBook = async (id: string) => {
+    const dbParams = {
+      databaseId: APPWRITE_DB_ID,
+      tableId: APPWRITE_DB_TABLE_BOOKS_ID,
+      rowId: id
+    };
+    const delRes = await APPWRITE_TABLE.deleteRow(dbParams);
+    console.warn(`> contexts > BooksContext > BooksProvider > deleteBook >${JSON.stringify(delRes, null, 2)}`);
 
   };
 
@@ -90,15 +111,41 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    let unsubscribe;
+    const channel = `databases.${APPWRITE_DB_ID}.tables.${APPWRITE_DB_TABLE_BOOKS_ID}.rows`;
     const loadBooks = async() => {
       await getAllBooks();
     };
     const unloadBooks = async() => {
       await removeAllBooks();
     };
-    if (user?.id) {
+    if (user?.$id) {
       loadBooks();
+      unsubscribe = APPWRITE_CLIENT.subscribe(channel, (response) => {
+        const {payload, events} = response;
+        //console.info('Subscription> Payload', payload);
+        //console.info('Subscription> events', events);
+
+        const bookData = copyBookfromPayload(payload);
+
+        if (events[0]?.includes("create")) {
+          setBooks((prevBooks) => {
+            return bookData ? [...prevBooks, bookData] : prevBooks;
+          });
+        } else if (events[0]?.includes("delete")) {
+          const payloadId = (payload as { $id?: string }).$id;
+          if (payloadId) {
+            setBooks((prevBooks) => prevBooks.filter(book => book.$id !== payloadId));
+          }
+        }
+      }); //@returns {() => void} Unsubscribes from events.
+      //loadBooks();
     } else {
+      if (unsubscribe){
+        //unsubscribe();
+        // Error: This expression is not callable.
+        //   Type 'never' has no call signatures.
+      }
       unloadBooks();
     }
   }, [user]);

@@ -8,9 +8,9 @@ const GuestOnly = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    console.warn("authChecked", authChecked, "user", user);
+    console.info('> components > auth > GuestOnly > user >', user);
     if (user?.email) {
-      router.replace('/books');
+      router.replace('/profile');
     }
   }, [user, authChecked, router]);
 

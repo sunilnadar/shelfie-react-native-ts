@@ -3,7 +3,7 @@ import { Client, Account, Avatars, Databases, TablesDB } from 'react-native-appw
 console.warn("++++process.env++++", process.env);
 console.info(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID);
 console.info(process.env.EXPO_PUBLIC_APPWRITE_PLATFORM);
-const APPWRITE_CLIENT = new Client()
+export const APPWRITE_CLIENT = new Client()
   .setEndpoint(process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT)
   .setProject(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID)
   .setPlatform(process.env.EXPO_PUBLIC_APPWRITE_PLATFORM);

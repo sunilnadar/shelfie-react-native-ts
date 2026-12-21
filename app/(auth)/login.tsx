@@ -19,14 +19,13 @@ const Login = () => {
 
   const handleLogin = async () => {
     setErr(null);
-    console.log('Login form submitted...', email, password);
+    console.info('> (auth) > login > Form Data >', email, password);
     try {
       await login(email, password);
     } catch (error) {
       setErr(error);
     }
-    
-    console.log('After Login: User from context:', user);
+    console.info('> (auth) > login > After Login >', user);
   };
 
   return (

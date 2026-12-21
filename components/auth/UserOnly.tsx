@@ -8,7 +8,7 @@ const UserOnly = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    console.warn("authChecked", authChecked, "user", user);
+    console.info('> components > auth > UserOnly > user >', user);
     if (authChecked && user === null) {
       router.replace('/login');
     }

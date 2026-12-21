@@ -1,5 +1,5 @@
 type TypeUser = {
-  id?: string;
+  $id?: string;
   email: string;
   password?: string;
   name?: string;
@@ -10,7 +10,7 @@ type TypeUser = {
 };
 
 type TypeBook = {
-  id?: string;
+  $id?: string;
   title: string;
   author: string;
   description: string;
