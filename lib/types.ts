@@ -1,3 +1,4 @@
+/** User fields consumed by authentication and profile screens. */
 type TypeUser = {
   $id?: string;
   email: string;
@@ -9,6 +10,7 @@ type TypeUser = {
   phone?: string;
 };
 
+/** Book fields stored for each Appwrite books-table row. */
 type TypeBook = {
   $id?: string;
   title: string;

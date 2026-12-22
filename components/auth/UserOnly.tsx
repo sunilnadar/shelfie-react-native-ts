@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import useUser from '../../hooks/useUser';
 import ThemedLoader from '../ThemedLoader';
 
+/** Shows protected content only after session restoration confirms a signed-in user. */
 const UserOnly = ({ children }: { children: ReactNode }) => {
   const {user, authChecked} = useUser();
   const router = useRouter();

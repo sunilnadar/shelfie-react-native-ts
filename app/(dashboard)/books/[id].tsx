@@ -1,4 +1,4 @@
-import { StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 // themed components
 import ThemedText from "../../../components/ThemedText";
@@ -46,19 +46,21 @@ const BookDetails = () => {
 
   return (
     <ThemedView safe={true} style={styles.container}>
-      <ThemedCard style={styles.card}>
-        <ThemedText style={styles.title}>{book?.title}</ThemedText>
-        <ThemedText>Written by: {book?.author}</ThemedText>
-        <Spacer/>
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
+        <ThemedCard style={styles.card}>
+          <ThemedText style={styles.title}>{book?.title}</ThemedText>
+          <ThemedText>Written by: {book?.author}</ThemedText>
+          <Spacer/>
 
-        <ThemedText title={true}>Book description:</ThemedText>
-        <Spacer height={10} />
-        <ThemedText>{book.description}</ThemedText>
-      </ThemedCard>
+          <ThemedText title={true}>Book description:</ThemedText>
+          <Spacer height={10} />
+          <ThemedText>{book.description}</ThemedText>
+        </ThemedCard>
 
-      <ThemedButton style={styles.delete} onPress={handleDelete}>
-        <Text style={styles.delText}>Delete Book</Text>
-      </ThemedButton>
+        <ThemedButton style={styles.delete} onPress={handleDelete}>
+          <Text style={styles.delText}>Delete Book</Text>
+        </ThemedButton>
+      </ScrollView>
     </ThemedView>
   );
 };
@@ -68,7 +70,14 @@ export default BookDetails;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     alignItems: "stretch",
+    paddingBottom: 16,
   },
   title: {
     fontSize: 22,

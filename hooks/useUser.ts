@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { UserContext } from "../contexts/UserContext";
 
+/** Returns the auth context and throws when used outside UserProvider. */
 const useUser = () => {
   const context = useContext(UserContext);
   if (!context) {

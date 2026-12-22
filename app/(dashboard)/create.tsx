@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import useBooks from '../../hooks/useBooks';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -43,43 +43,48 @@ const Create = () => {
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <ThemedView style={styles.container}>
-        <ThemedText title={true} style={styles.heading}>
-          Add a New Book
-        </ThemedText>
-        <Spacer />
+      <ThemedView style={styles.container} safe={true}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          <ThemedText title={true} style={styles.heading}>
+            Add a New Book
+          </ThemedText>
+          <Spacer />
 
-        <ThemedTextInput
-          style={styles.input}
-          placeholder="Book Title"
-          value={title}
-          onChangeText={setTitle}
-        />
-        <Spacer />
+          <ThemedTextInput
+            style={styles.input}
+            placeholder="Book Title"
+            value={title}
+            onChangeText={setTitle}
+          />
+          <Spacer />
 
-        <ThemedTextInput
-          style={styles.input}
-          placeholder="Author"
-          value={author}
-          onChangeText={setAuthor}
-        />
-        <Spacer />
+          <ThemedTextInput
+            style={styles.input}
+            placeholder="Author"
+            value={author}
+            onChangeText={setAuthor}
+          />
+          <Spacer />
 
-        <ThemedTextInput
-          style={styles.multiline}
-          placeholder="Book Description"
-          value={description}
-          onChangeText={setDescription}
-          multiline={true}
-        />
-        <Spacer />
+          <ThemedTextInput
+            style={styles.multiline}
+            placeholder="Book Description"
+            value={description}
+            onChangeText={setDescription}
+            multiline={true}
+          />
+          <Spacer />
 
-        <ThemedButton onPress={handleSubmit} disabled={loading}>
-          <Text style={{ color: '#fff' }}>
-            {loading ? "Saving..." : "Create Book"}
-          </Text>
-        </ThemedButton>
-
+          <ThemedButton onPress={handleSubmit} disabled={loading}>
+            <Text style={{ color: '#fff' }}>
+              {loading ? "Saving..." : "Create Book"}
+            </Text>
+          </ThemedButton>
+        </ScrollView>
       </ThemedView>
     </TouchableWithoutFeedback>
   );
@@ -90,8 +95,15 @@ export default Create;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
+    paddingVertical: 12,
   },
   heading: {
     fontWeight: "bold",

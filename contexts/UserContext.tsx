@@ -4,17 +4,24 @@ import { APPWRITE_ACCOUNT } from '../lib/appwrite';
 import {copyUserfromAccount} from '../helpers/dtHelper';
 import { ID, AppwriteException } from 'react-native-appwrite';
 
+/** Authentication state and actions made available to the app through UserProvider. */
 interface UserContextType {
   user: TypeUser | null;
   setUser: (user: TypeUser) => void;
+  /** Starts a session and loads the corresponding Appwrite account. */
   login: (email: string, password: string) => Promise<void>;
+  /** Creates an account without starting a session. */
   register: (name: string, email: string, password: string) => Promise<void>;
+  /** Deletes the current Appwrite session and clears the local user. */
   logout: (email: string) => Promise<void>;
+  /** Becomes true after the initial persisted-session lookup completes. */
   authChecked: boolean
 }
 
+/** Undefined until the component is rendered beneath UserProvider. */
 export const UserContext = createContext<UserContextType | undefined>(undefined);
 
+/** Restores the current Appwrite session once, then provides auth state and actions. */
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<TypeUser | null>(null);
   const [authChecked, setAuthhecked] = useState(false);
@@ -77,6 +84,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  // Resolve the persisted session before auth guards choose which routes to show.
   const getInitialUserValue = async () => {
     try {
       const userAccount = await APPWRITE_ACCOUNT.get();

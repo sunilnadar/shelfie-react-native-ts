@@ -22,7 +22,9 @@ const RootLayout = () => {
             headerShown: false
           }} />
           <Stack.Screen name="(dashboard)" options={{
-            headerShown: false
+            headerShown: false,
+            // Let dashboard screens rotate with the device; other routes keep the app's default orientation.
+            orientation: 'default',
           }} />
           <Stack.Screen name="index" options={{ title: 'Home' }} />
         </Stack>

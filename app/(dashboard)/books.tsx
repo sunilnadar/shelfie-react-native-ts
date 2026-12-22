@@ -18,17 +18,20 @@ const Books = () => {
 
   return (
     <ThemedView style={styles.container} safe={true}>
-
-      <Spacer />
-      <ThemedText title={true} style={styles.heading}>
-        Your Reading List...
-      </ThemedText>
-      <Spacer />
-
       <FlatList
+        style={styles.flatList}
         data={books || []}
         keyExtractor={(item, i) => item.$id ?? String(i)}
         contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <>
+            <Spacer />
+            <ThemedText title={true} style={styles.heading}>
+              Your Reading List...
+            </ThemedText>
+            <Spacer />
+          </>
+        }
         renderItem={({ item }) => (
           <Pressable onPress={() => {
             if (item.$id) gotoBook(item.$id);
@@ -49,8 +52,10 @@ export default Books;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
     alignItems: "stretch",
+  },
+  flatList: {
+    flex: 1,
   },
   heading: {
     fontWeight: "bold",
@@ -58,7 +63,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   list: {
-    //marginTop: 40
+    paddingBottom: 16,
   },
   card: {
     width: "90%",

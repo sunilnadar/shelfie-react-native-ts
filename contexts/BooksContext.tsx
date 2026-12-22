@@ -5,17 +5,24 @@ import { ID, Permission, Role, Query } from "react-native-appwrite";
 import useUser from "../hooks/useUser";
 import { copyBookfromPayload } from "../helpers/dtHelper";
 
+/** Book data and Appwrite operations shared by dashboard screens. */
 interface BooksContextType {
   books: TypeBook[] | [];
   setBooks: (books: [TypeBook]) => void;
+  /** Loads rows belonging to the current user. */
   fetchBooks: () => Promise<void>;
+  /** Looks up a single book row by its Appwrite row/Book ID. */
   fetchBookById: (id: string) => Promise<TypeBook | null>;
+  /** Creates a row owned by the current user. */
   createBook: (bookData: TypeBook) => Promise<void>;
+  /** Deletes a row by its Appwrite row ID. */
   deleteBook: (id: string) => Promise<void>;
 }
 
+/** Undefined until the component is rendered beneath BooksProvider. */
 export const BooksContext = createContext<BooksContextType | undefined>(undefined);
 
+/** Loads and shares book data for the signed-in user. */
 export const BooksProvider = ({ children }: { children: ReactNode }) => {
   const [books, setBooks] = useState<TypeBook[] | []>([]);
   const { user } = useUser();
@@ -44,7 +51,6 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
       console.error(error);
     }
   };
-  
   
   const fetchBookById = async (id: string) => {
     const dbParams = {
@@ -107,6 +113,7 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
     setBooks([]);
   };
 
+  // Load the user's books and reflect incoming Appwrite create/delete events locally.
   useEffect(() => {
     let unsubscribe;
     const channel = `databases.${APPWRITE_DB_ID}.tables.${APPWRITE_DB_TABLE_BOOKS_ID}.rows`;
@@ -154,8 +161,6 @@ export const BooksProvider = ({ children }: { children: ReactNode }) => {
       unloadBooks();
     }
   }, [user]);
-  
-  
 
   const contextProperties = {
     books: books,
