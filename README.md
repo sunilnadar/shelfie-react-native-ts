@@ -15,6 +15,8 @@ The app still requires a configured Appwrite project and database. Add the requi
 - Node.js (LTS recommended)
 - Yarn
 - Expo Go on a phone, or an Android/iOS simulator for native development
+- Android Studio and the Android SDK for local Android device builds
+- macOS and Xcode for local iOS device builds
 - An Appwrite project to use the account screens
 
 ## Run the app
@@ -43,6 +45,41 @@ The app still requires a configured Appwrite project and database. Add the requi
    Scan the terminal's QR code with Expo Go, or use the Expo terminal shortcuts to open an Android emulator or iOS simulator. You can also run `yarn android`, `yarn ios`, or `yarn web`.
 
    The iOS simulator requires macOS and Xcode. Android development requires an Android emulator or connected device.
+
+## Build and install on a physical device
+
+These commands create a local **debug build**, install it on a connected device, and start the Expo development server. They are for development and are not signed production builds for app stores.
+
+Before the first build:
+
+- Configure `android.package` and `ios.bundleIdentifier` in `app.json`, then register the matching platform identifiers in Appwrite.
+- Make sure `.env.local` contains the Appwrite settings described above.
+- The project uses Expo Continuous Native Generation. If `android/` or `ios/` does not exist, Expo generates it during the build; do not edit generated native folders by hand.
+
+### Android
+
+1. Install Android Studio and its Android SDK / platform tools.
+2. On the Android phone, enable **Developer options** and **USB debugging**, connect it by USB, and approve the debugging prompt.
+3. Confirm the device is authorized with `adb devices`.
+4. From the project root, build and install:
+
+   ```sh
+   yarn build:android:device
+   ```
+
+### iOS
+
+Local iOS builds require **macOS and Xcode**; they cannot be built or installed from Windows.
+
+1. Connect the iPhone to the Mac, unlock it, and trust the computer.
+2. Ensure Xcode is installed and configured with signing for the device and app's bundle identifier.
+3. From the project root, build and install:
+
+   ```sh
+   yarn build:ios:device
+   ```
+
+After the first install, `yarn start` starts Metro for JavaScript/TypeScript changes. Rebuild the native app after adding or changing native dependencies or app configuration.
 
 ## Useful commands
 
