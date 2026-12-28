@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState, ReactNode } from 'react';
-import { TypeUser } from '../lib/types';
+import { Appearance, useColorScheme } from "react-native";
+import { InterfaceStyle, TypeUser } from '../lib/types';
 import { APPWRITE_ACCOUNT } from '../lib/appwrite';
 import {copyUserfromAccount} from '../helpers/dtHelper';
 import { ID, AppwriteException } from 'react-native-appwrite';
@@ -15,7 +16,9 @@ interface UserContextType {
   /** Deletes the current Appwrite session and clears the local user. */
   logout: (email: string) => Promise<void>;
   /** Becomes true after the initial persisted-session lookup completes. */
-  authChecked: boolean
+  authChecked: boolean,
+  colorStyle: InterfaceStyle,
+  setColorStyle: (colorStyle: InterfaceStyle) => void
 }
 
 /** Undefined until the component is rendered beneath UserProvider. */
@@ -25,6 +28,8 @@ export const UserContext = createContext<UserContextType | undefined>(undefined)
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<TypeUser | null>(null);
   const [authChecked, setAuthhecked] = useState(false);
+  const [colorStyle, setColorStyle] = useState<InterfaceStyle>(useColorScheme() || 'light');
+  Appearance.setColorScheme(colorStyle === 'dark' ? 'light' : 'dark');
 
   const register = async (name = '', email = '', password = '') => {
     try {
@@ -111,7 +116,9 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     login,
     register,
     logout,
-    authChecked
+    authChecked,
+    colorStyle,
+    setColorStyle
   };
 
   return (

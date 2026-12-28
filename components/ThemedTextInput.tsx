@@ -1,9 +1,10 @@
-import { TextInput, useColorScheme } from 'react-native';
+import { TextInput } from 'react-native';
 import { Colors } from '../constants/Colors';
+import useUser from "../hooks/useUser";
 
 const ThemedTextInput = ({ style = {}, ...props }) => {
-  const colorScheme = useColorScheme();
-  const theme = Colors[colorScheme === 'dark' ? 'dark' : 'light'];
+  const user = useUser();
+  const theme = Colors[user.colorStyle];
   const inputStyle = {
     backgroundColor: theme.uiBackground,
     color: theme.text,

@@ -10,6 +10,12 @@ The core app flow is implemented: users can register, log in, restore an existin
 
 The app still requires a configured Appwrite project and database. Add the required public client settings and database/table IDs to `.env.local`, and make sure the Appwrite table has the columns and permissions expected by the app. No automated test script is currently defined.
 
+## Theme settings
+
+Open **Settings** from the home screen and choose **Dark** or **Light** to change the app's color palette. The selected option takes effect immediately in the settings screen and in shared themed components, including themed text, views, and cards. The initial choice follows the device color scheme when available, with Light as the fallback.
+
+The selection is held in app memory and is not saved across app restarts. The status bar and navigation chrome also update to reflect the color scheme selected in Settings.
+
 ## Requirements
 
 - Node.js (LTS recommended)

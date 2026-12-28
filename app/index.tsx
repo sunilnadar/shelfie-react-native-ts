@@ -28,6 +28,9 @@ const Home = () => {
       <Link href="/profile" style={styles.link}>
         <ThemedText>Profile Page</ThemedText>
       </Link>
+      <Link href="/settings" style={styles.link}>
+        <ThemedText>Settings</ThemedText>
+      </Link>
 
     </ThemedView>
   );

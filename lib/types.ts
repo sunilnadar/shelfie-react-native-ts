@@ -1,3 +1,5 @@
+type InterfaceStyle = 'dark' | 'light';
+
 /** User fields consumed by authentication and profile screens. */
 type TypeUser = {
   $id?: string;
@@ -19,4 +21,4 @@ type TypeBook = {
   userId?: string;
 }
 
-export type { TypeUser, TypeBook };
+export type { InterfaceStyle, TypeUser, TypeBook };

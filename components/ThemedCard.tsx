@@ -1,9 +1,10 @@
-import { StyleSheet, View, useColorScheme } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Colors } from "../constants/Colors";
+import useUser from "../hooks/useUser";
 
 const ThemedCard = ({ style = {}, ...props }) => {
-  const colorScheme = useColorScheme();
-  const theme = Colors[colorScheme === 'dark' ? 'dark' : 'light'];
+  const user = useUser();
+  const theme = Colors[user.colorStyle];
   const styles = StyleSheet.create({
     themeViewStyle: {
       backgroundColor: theme.uiBackground,

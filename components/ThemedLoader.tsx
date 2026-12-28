@@ -1,11 +1,11 @@
-import { ActivityIndicator, StyleSheet, useColorScheme } from "react-native";
-import { getTheme } from "../helpers/appSettingsHelper";
-
+import { ActivityIndicator, StyleSheet } from "react-native";
+import { Colors } from "../constants/Colors";
+import useUser from "../hooks/useUser";
 import ThemedView from "./ThemedView";
 
 const ThemedLoader = ({ style = {}, ...props }) => {
-  const colorScheme = useColorScheme();
-  const theme = getTheme({colorScheme});
+  const user = useUser();
+  const theme = Colors[user.colorStyle];
   console.info('> components > ThemedLoader > .........Loading........');
   return(
     <ThemedView style={styles.viewStyle}>
