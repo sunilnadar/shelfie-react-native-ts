@@ -1,8 +1,13 @@
 # Shelfie
 
-- Shelfie is a TypeScript reading-list app built with Expo and React Native. - It uses Expo Router for navigation and Appwrite for account authentication.
-- This is a TypeScript version of https://github.com/iamshaunjp/Complete-React-Native-Tutorial.
-- This version also has orientation(portrait/landscape) handling for the (dashboard) screens.
+- Shelfie is a reading-list app built with Expo and React Native(**TypeScript**). - It uses Expo Router for navigation and Appwrite for account authentication.
+- **Note**: This is a TypeScript version of https://github.com/iamshaunjp/Complete-React-Native-Tutorial.
+
+## What differentiates this project
+- Primarily written in Typescript (`.tsx` instead of `.jsx`).
+- Has orientation(portrait/landscape) handling for the (dashboard) screens.
+- Theme settings screen to change from dark to light and vice-versa.
+
 
 ## Current status
 
