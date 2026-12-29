@@ -9,9 +9,9 @@ import ThemedTextInput from '../../components/ThemedTextInput';
 import ThemedButton from '../../components/ThemedButton';
 
 const Create = () => {
-  const [title, setTitle] = useState("Book 4");
-  const [author, setAuthor] = useState("Sunil N");
-  const [description, setDescription] = useState("My Book 4");
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
+  const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
 
   const { createBook } = useBooks();

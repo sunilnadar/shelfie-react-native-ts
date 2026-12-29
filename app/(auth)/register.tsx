@@ -11,9 +11,9 @@ import { Colors } from '../../constants/Colors';
 import useUser from '../../hooks/useUser';
 
 const Register = () => {
-  const [email, setEmail] = useState('bowser2@ninja.dev');
-  const [name, setName] = useState('Bowser 2');
-  const [password, setPassword] = useState('Test1234');
+  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
   const [err, setErr] = useState<Error | null>(null);
   // const [confirmPassword, setConfirmPassword] = useState('');
   const { register } = useUser();
